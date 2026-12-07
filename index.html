@@ -142,7 +142,7 @@ const TASKS = [
     id: "skincare",
     title: "Уход за лицом + массаж",
     sub: "Очищение, тонер, крем и лимфодренажный массаж — всё вместе",
-    query: "ежедневный уход за кожей лица пошагово"
+    query: null
   },
   {
     id: "retinol",
@@ -155,13 +155,13 @@ const TASKS = [
     id: "cellulite",
     title: "Щётка против целлюлита",
     sub: "Сухой массаж перед душем",
-    query: "сухая щётка против целлюлита техника массажа"
+    query: null
   },
   {
     id: "exercise",
     title: "Упражнения",
     sub: "Против отёков, каждый день утром",
-    query: "упражнения против отёков по утрам"
+    video: "https://youtu.be/Ct6fI3gf7do"
   },
   {
     id: "shower_dance",
@@ -235,7 +235,8 @@ function render(){
     if (isDone) doneCount++;
     const card = document.createElement("div");
     card.className = "card" + (isDone ? " done" : "");
-    const linkHtml = task.query ? `<a class="link" href="${ytLink(task.query)}" target="_blank" rel="noopener">видео</a>` : "";
+    const href = task.video || (task.query ? ytLink(task.query) : null);
+    const linkHtml = href ? `<a class="link" href="${href}" target="_blank" rel="noopener">видео</a>` : "";
     card.innerHTML = `
       <div class="check">${isDone ? "✓" : ""}</div>
       <div class="info">
