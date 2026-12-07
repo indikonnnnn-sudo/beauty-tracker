@@ -167,6 +167,13 @@ const TASKS = [
     title: "Упражнения",
     sub: "Домашняя тренировка",
     query: "домашняя тренировка для похудения без инвентаря"
+  },
+  {
+    id: "shower_dance",
+    title: "Душ после танцев",
+    sub: "Вт / Чт / Сб — сразу после танцев",
+    query: null,
+    days: [2, 4, 6]
   }
 ];
 
@@ -225,18 +232,22 @@ function render(){
   list.innerHTML = "";
   let doneCount = 0;
 
-  TASKS.forEach(task => {
+  const todayDow = new Date().getDay();
+  const activeTasks = TASKS.filter(t => !t.days || t.days.includes(todayDow));
+
+  activeTasks.forEach(task => {
     const isDone = !!today[task.id];
     if (isDone) doneCount++;
     const card = document.createElement("div");
     card.className = "card" + (isDone ? " done" : "");
+    const linkHtml = task.query ? `<a class="link" href="${ytLink(task.query)}" target="_blank" rel="noopener">видео</a>` : "";
     card.innerHTML = `
       <div class="check">${isDone ? "✓" : ""}</div>
       <div class="info">
         <p class="title">${task.title}</p>
         <p class="sub">${task.sub}</p>
       </div>
-      <a class="link" href="${ytLink(task.query)}" target="_blank" rel="noopener">видео</a>
+      ${linkHtml}
     `;
     card.querySelector(".check").addEventListener("click", () => {
       today[task.id] = !today[task.id];
@@ -247,8 +258,8 @@ function render(){
     list.appendChild(card);
   });
 
-  document.getElementById("progressText").textContent = doneCount + " / " + TASKS.length;
-  document.getElementById("progressFill").style.width = (doneCount / TASKS.length * 100) + "%";
+  document.getElementById("progressText").textContent = doneCount + " / " + activeTasks.length;
+  document.getElementById("progressFill").style.width = (doneCount / activeTasks.length * 100) + "%";
   document.getElementById("motivateText").textContent = MOTIVATE[doneCount] || MOTIVATE[MOTIVATE.length - 1];
 }
 
