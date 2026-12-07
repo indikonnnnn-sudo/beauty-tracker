@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Моя красота — трекер</title>
+<title>Мои трекеры</title>
 <style>
   :root{
     --pink-1:#ffe4ef;
@@ -22,253 +22,90 @@
     color:var(--text);
     padding:24px 16px 60px;
   }
-  .hero{
-    text-align:center;
-    margin-bottom:22px;
-  }
+  .hero{text-align:center;margin-bottom:22px;}
   .hero .emoji{font-size:40px;}
-  .hero h1{
-    font-size:22px;
-    margin:6px 0 4px;
-    font-weight:700;
-  }
-  .hero p{
-    margin:0;
-    font-size:14px;
-    opacity:.75;
-  }
-  .progress-wrap{
-    background:rgba(255,255,255,.55);
-    border-radius:20px;
-    padding:14px 16px;
-    margin-bottom:20px;
-    backdrop-filter:blur(4px);
-  }
-  .progress-bar{
-    height:10px;
-    background:rgba(255,255,255,.6);
-    border-radius:8px;
-    overflow:hidden;
-    margin-top:8px;
-  }
-  .progress-fill{
-    height:100%;
-    width:0%;
-    background:linear-gradient(90deg,var(--pink-3),var(--pink-deep));
-    border-radius:8px;
-    transition:width .35s ease;
-  }
-  .progress-label{font-size:13px;font-weight:600;display:flex;justify-content:space-between;}
-  .card{
+  .hero h1{font-size:22px;margin:6px 0 4px;font-weight:700;}
+  .hero p{margin:0;font-size:14px;opacity:.75;}
+  .grid{display:flex;flex-direction:column;gap:12px;}
+  .tile{
     background:var(--card);
     border-radius:18px;
     padding:16px;
-    margin-bottom:14px;
-    box-shadow:0 6px 18px rgba(232,86,159,.12);
     display:flex;
     align-items:center;
     gap:14px;
-    transition:transform .15s ease, opacity .15s ease;
-  }
-  .card.done{opacity:.55;}
-  .check{
-    flex:0 0 auto;
-    width:30px;height:30px;
-    border-radius:50%;
-    border:2px solid var(--pink-3);
-    display:flex;align-items:center;justify-content:center;
-    font-size:16px;
-    cursor:pointer;
-    background:#fff;
-    user-select:none;
-  }
-  .card.done .check{
-    background:var(--pink-deep);
-    border-color:var(--pink-deep);
-    color:#fff;
-  }
-  .info{flex:1;}
-  .info .title{font-weight:700;font-size:15px;margin:0 0 2px;}
-  .info .sub{font-size:12px;opacity:.65;margin:0;}
-  .link{
-    flex:0 0 auto;
-    font-size:12px;
-    color:var(--pink-deep);
     text-decoration:none;
-    border:1px solid var(--pink-3);
-    border-radius:12px;
-    padding:6px 10px;
-    white-space:nowrap;
+    color:var(--text);
+    box-shadow:0 6px 18px rgba(232,86,159,.12);
   }
-  .motivate{
-    text-align:center;
-    margin:26px 0 10px;
-    font-size:13px;
-    font-style:italic;
-    opacity:.8;
-  }
-  .reset-note{
-    text-align:center;
+  .tile .emoji{font-size:26px;flex:0 0 auto;}
+  .tile .title{font-weight:700;font-size:15px;margin:0 0 2px;}
+  .tile .sub{font-size:12px;opacity:.65;margin:0;}
+  .tile.soon{opacity:.55;}
+  .tile .tag{
+    margin-left:auto;
     font-size:11px;
-    opacity:.5;
-    margin-top:30px;
+    border:1px solid var(--pink-3);
+    border-radius:10px;
+    padding:3px 8px;
+    white-space:nowrap;
   }
 </style>
 </head>
 <body>
 
   <div class="hero">
-    <div class="emoji">🌸</div>
-    <h1>Мой ритуал красоты</h1>
-    <p id="dateLine"></p>
+    <div class="emoji">🌷</div>
+    <h1>Мои трекеры</h1>
+    <p>Выбери, с чем работаем сегодня</p>
   </div>
 
-  <div class="progress-wrap">
-    <div class="progress-label">
-      <span>Сегодня сделано</span>
-      <span id="progressText">0 / 5</span>
-    </div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="grid">
+    <a class="tile" href="health.html">
+      <div class="emoji">💗</div>
+      <div><p class="title">Красота и тело</p><p class="sub">Уход, ретинол, упражнения</p></div>
+    </a>
+    <a class="tile" href="books.html">
+      <div class="emoji">📚</div>
+      <div><p class="title">Книги</p><p class="sub">12 книг за год</p></div>
+    </a>
+    <a class="tile soon" href="soon.html?title=Инстаграм">
+      <div class="emoji">📸</div>
+      <div><p class="title">Инстаграм</p><p class="sub">50 000 подписчиков</p></div>
+      <span class="tag">скоро</span>
+    </a>
+    <a class="tile soon" href="soon.html?title=Финансы">
+      <div class="emoji">💰</div>
+      <div><p class="title">Финансы</p><p class="sub">6 000 000 тенге + брекеты</p></div>
+      <span class="tag">скоро</span>
+    </a>
+    <a class="tile soon" href="soon.html?title=IELTS">
+      <div class="emoji">🎓</div>
+      <div><p class="title">IELTS</p><p class="sub">8 баллов</p></div>
+      <span class="tag">скоро</span>
+    </a>
+    <a class="tile soon" href="soon.html?title=Китайский">
+      <div class="emoji">🀄</div>
+      <div><p class="title">Китайский</p><p class="sub">Подготовка к экзамену</p></div>
+      <span class="tag">скоро</span>
+    </a>
+    <a class="tile soon" href="soon.html?title=Учёба%20в%20университете">
+      <div class="emoji">🏫</div>
+      <div><p class="title">Учёба в университете</p><p class="sub">Сессии, дедлайны</p></div>
+      <span class="tag">скоро</span>
+    </a>
+    <a class="tile soon" href="soon.html?title=Путешествия">
+      <div class="emoji">✈️</div>
+      <div><p class="title">Путешествия</p><p class="sub">Корея, Япония и другие</p></div>
+      <span class="tag">скоро</span>
+    </a>
   </div>
-
-  <div id="list"></div>
-
-  <p class="motivate" id="motivateText"></p>
-  <p class="reset-note">Трекер обновляется каждый день — завтра все галочки снова пустые ✨</p>
 
 <script>
-const TASKS = [
-  {
-    id: "skincare",
-    title: "Уход за лицом + массаж",
-    sub: "Очищение, тонер, крем и лимфодренажный массаж — всё вместе",
-    query: null
-  },
-  {
-    id: "retinol",
-    title: "Ретинол",
-    sub: "Через день, вечером после душа — Вт / Чт / Сб",
-    query: "как правильно наносить ретинол для лица",
-    days: [2, 4, 6]
-  },
-  {
-    id: "cellulite",
-    title: "Щётка против целлюлита",
-    sub: "Сухой массаж перед душем",
-    query: null
-  },
-  {
-    id: "exercise",
-    title: "Упражнения",
-    sub: "Против отёков, каждый день утром",
-    video: "https://youtu.be/Ct6fI3gf7do"
-  },
-  {
-    id: "shower_dance",
-    title: "Душ после танцев",
-    sub: "Вт / Чт / Сб — сразу после танцев",
-    query: null,
-    days: [2, 4, 6]
-  }
-];
-
-const MOTIVATE = [
-  "Ты уже красивая — сегодня просто немного заботы 🌷",
-  "Маленькие привычки = большие перемены 🤍",
-  "Пять минут на себя — это не роскошь, это норма ✨",
-  "Твоё тело слушает тебя — говори с ним нежно 🌸",
-  "Каждая галочка — это шаг к цели, которую ты сама выбрала 💗"
-];
-
-function todayKey(){
-  const d = new Date();
-  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
-}
-
-function ytLink(q){
-  return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
-}
-
-const STORAGE_KEY = "beauty_tracker_state";
-
-function loadState(cb){
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg && tg.CloudStorage) {
-    tg.CloudStorage.getItem(STORAGE_KEY, (err, value) => {
-      if (!err && value) { cb(JSON.parse(value)); }
-      else { cb(loadLocal()); }
-    });
-  } else {
-    cb(loadLocal());
-  }
-}
-
-function loadLocal(){
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch(e){ return {}; }
-}
-
-function saveState(state){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg && tg.CloudStorage) {
-    tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-}
-
-let state = {};
-
-function render(){
-  const key = todayKey();
-  const today = state[key] || {};
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-  let doneCount = 0;
-
-  const todayDow = new Date().getDay();
-  const activeTasks = TASKS.filter(t => !t.days || t.days.includes(todayDow));
-
-  activeTasks.forEach(task => {
-    const isDone = !!today[task.id];
-    if (isDone) doneCount++;
-    const card = document.createElement("div");
-    card.className = "card" + (isDone ? " done" : "");
-    const href = task.video || (task.query ? ytLink(task.query) : null);
-    const linkHtml = href ? `<a class="link" href="${href}" target="_blank" rel="noopener">видео</a>` : "";
-    card.innerHTML = `
-      <div class="check">${isDone ? "✓" : ""}</div>
-      <div class="info">
-        <p class="title">${task.title}</p>
-        <p class="sub">${task.sub}</p>
-      </div>
-      ${linkHtml}
-    `;
-    card.querySelector(".check").addEventListener("click", () => {
-      today[task.id] = !today[task.id];
-      state[key] = today;
-      saveState(state);
-      render();
-    });
-    list.appendChild(card);
-  });
-
-  document.getElementById("progressText").textContent = doneCount + " / " + activeTasks.length;
-  document.getElementById("progressFill").style.width = (doneCount / activeTasks.length * 100) + "%";
-  document.getElementById("motivateText").textContent = MOTIVATE[doneCount] || MOTIVATE[MOTIVATE.length - 1];
-}
-
-document.getElementById("dateLine").textContent = new Date().toLocaleDateString("ru-RU", {
-  weekday: "long", day: "numeric", month: "long"
-});
-
 if (window.Telegram && window.Telegram.WebApp) {
   window.Telegram.WebApp.ready();
   window.Telegram.WebApp.expand();
 }
-
-loadState(loaded => { state = loaded || {}; render(); });
 </script>
 </body>
 </html>
