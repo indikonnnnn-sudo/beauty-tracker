@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Книги</title>
+<style>
+  :root{
+    --pink-1:#ffe4ef; --pink-2:#ffc1dd; --pink-3:#ff8fc2; --pink-deep:#e8569f;
+    --text:#5a3148; --card:#fffafc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(160deg,var(--pink-1) 0%,var(--pink-2) 45%,var(--pink-3) 100%);
+    min-height:100vh;
+    color:var(--text);
+    padding:24px 16px 60px;
+  }
+  .back{display:inline-block;margin-bottom:14px;font-size:13px;color:var(--pink-deep);text-decoration:none;}
+  .hero{text-align:center;margin-bottom:22px;}
+  .hero .emoji{font-size:40px;}
+  .hero h1{font-size:22px;margin:6px 0 4px;font-weight:700;}
+  .hero p{margin:0;font-size:14px;opacity:.75;}
+  .progress-wrap{
+    background:rgba(255,255,255,.55);
+    border-radius:20px; padding:14px 16px; margin-bottom:20px; backdrop-filter:blur(4px);
+  }
+  .progress-bar{height:10px;background:rgba(255,255,255,.6);border-radius:8px;overflow:hidden;margin-top:8px;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--pink-3),var(--pink-deep));border-radius:8px;transition:width .35s ease;}
+  .progress-label{font-size:13px;font-weight:600;display:flex;justify-content:space-between;}
+  .card{
+    background:var(--card); border-radius:18px; padding:14px 16px; margin-bottom:10px;
+    box-shadow:0 6px 18px rgba(232,86,159,.12);
+    display:flex; align-items:center; gap:14px;
+  }
+  .card.done{opacity:.55;}
+  .check{
+    flex:0 0 auto; width:28px;height:28px; border-radius:50%; border:2px solid var(--pink-3);
+    display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;background:#fff;user-select:none;
+  }
+  .card.done .check{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff;}
+  .title{flex:1;font-weight:600;font-size:14px;}
+  .del{flex:0 0 auto;font-size:12px;opacity:.5;cursor:pointer;padding:4px;}
+  .add-row{display:flex;gap:8px;margin-top:18px;}
+  .add-row input{
+    flex:1;border:none;border-radius:14px;padding:12px 14px;font-size:14px;background:#fffafc;
+  }
+  .add-row button{
+    border:none;border-radius:14px;padding:12px 16px;background:var(--pink-deep);color:#fff;font-weight:700;
+  }
+  .empty{text-align:center;font-size:13px;opacity:.6;margin-top:30px;}
+</style>
+</head>
+<body>
+
+  <a class="back" href="index.html">← Все трекеры</a>
+
+  <div class="hero">
+    <div class="emoji">📚</div>
+    <h1>12 книг за год</h1>
+    <p>Добавляй книги из своего списка и отмечай прочитанные</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Прочитано</span>
+      <span id="progressText">0 / 12</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="list"></div>
+  <p class="empty" id="emptyNote" style="display:none;">Список пуст — добавь первую книгу ниже 🌸</p>
+
+  <div class="add-row">
+    <input id="newBook" type="text" placeholder="Название книги">
+    <button id="addBtn">+</button>
+  </div>
+
+<script>
+const STORAGE_KEY = "books_tracker_state";
+const GOAL = 12;
+
+function loadState(cb){
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg && tg.CloudStorage) {
+    tg.CloudStorage.getItem(STORAGE_KEY, (err, value) => {
+      if (!err && value) { cb(JSON.parse(value)); } else { cb(loadLocal()); }
+    });
+  } else { cb(loadLocal()); }
+}
+function loadLocal(){
+  try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : []; }
+  catch(e){ return []; }
+}
+function saveState(books){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg && tg.CloudStorage) tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+}
+
+let books = [];
+
+function render(){
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  document.getElementById("emptyNote").style.display = books.length ? "none" : "block";
+
+  books.forEach((b, i) => {
+    const card = document.createElement("div");
+    card.className = "card" + (b.done ? " done" : "");
+    card.innerHTML = `
+      <div class="check">${b.done ? "✓" : ""}</div>
+      <div class="title">${b.title}</div>
+      <div class="del">✕</div>
+    `;
+    card.querySelector(".check").addEventListener("click", () => {
+      books[i].done = !books[i].done;
+      saveState(books);
+      render();
+    });
+    card.querySelector(".del").addEventListener("click", () => {
+      books.splice(i, 1);
+      saveState(books);
+      render();
+    });
+    list.appendChild(card);
+  });
+
+  const done = books.filter(b => b.done).length;
+  document.getElementById("progressText").textContent = done + " / " + GOAL;
+  document.getElementById("progressFill").style.width = Math.min(100, done / GOAL * 100) + "%";
+}
+
+document.getElementById("addBtn").addEventListener("click", () => {
+  const input = document.getElementById("newBook");
+  const val = input.value.trim();
+  if (!val) return;
+  books.push({ title: val, done: false });
+  input.value = "";
+  saveState(books);
+  render();
+});
+document.getElementById("newBook").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("addBtn").click();
+});
+
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
+}
+
+loadState(loaded => { books = loaded || []; render(); });
+</script>
+</body>
+</html>
